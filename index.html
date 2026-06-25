@@ -1,0 +1,114 @@
+<title>jordi calsina · index</title>
+<style>
+  :root{
+    --bg:#0b0c0e; --fg:#e9e7de; --muted:#7d828a; --faint:#4a4e55; --line:#22252b;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--mono);
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;
+    -webkit-font-smoothing:antialiased}
+  .hub{width:100%;max-width:540px}
+  .head{margin-bottom:30px}
+  .head h1{font-size:1.05rem;font-weight:600;letter-spacing:.02em;margin:0}
+  .head p{font-size:.78rem;color:var(--muted);margin:6px 0 0;letter-spacing:.02em}
+
+  /* piano */
+  .piano{position:relative;height:84px;width:320px;margin:6px auto 30px;user-select:none}
+  .wk{position:absolute;top:0;width:40px;height:84px;background:#16181c;border:1px solid var(--line);
+    border-radius:0 0 4px 4px}
+  .bk{position:absolute;top:0;width:24px;height:52px;background:#000;border:1px solid #000;
+    border-radius:0 0 3px 3px;z-index:2;cursor:pointer;
+    transition:background .18s ease,box-shadow .18s ease,transform .12s ease}
+  .bk:hover,.bk.lit{transform:translateY(1px)}
+
+  .list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:baseline;gap:12px;justify-content:space-between;
+    padding:13px 4px;border-bottom:1px solid var(--line);position:relative;
+    text-decoration:none;color:var(--fg);transition:color .18s ease,padding-left .18s ease,background .18s ease}
+  .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent,transparent);
+    transform:scaleY(0);transition:transform .18s ease;transform-origin:center}
+  .row:hover{padding-left:14px;color:var(--accent)}
+  .row:hover::before{transform:scaleY(1)}
+  .row .nm{font-size:.92rem;font-weight:500}
+  .row .meta{font-size:.74rem;color:var(--muted);text-align:right;white-space:nowrap}
+  .row:hover .meta{color:var(--accent)}
+  .row .arrow{color:var(--faint);transition:transform .18s ease,color .18s ease}
+  .row:hover .arrow{transform:translateX(4px);color:var(--accent)}
+
+  .sub{font-size:.7rem;color:var(--faint);letter-spacing:.18em;text-transform:uppercase;
+    margin:26px 0 4px;padding-left:4px}
+  .foot{margin-top:30px;font-size:.72rem;color:var(--faint);text-align:center}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--fg)}
+  :focus-visible{outline:1px solid var(--muted);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media(max-width:420px){.piano{transform:scale(.9);transform-origin:center}}
+</style>
+
+<main class="hub">
+  <div class="head">
+    <h1>jordi calsina</h1>
+    <p>everything i make, mostly piano. pick a door.</p>
+  </div>
+
+  <div class="piano" id="piano" aria-hidden="true"></div>
+
+  <div class="sub">youtube</div>
+  <div class="list" id="yt">
+    <a class="row" href="https://www.youtube.com/@HowlsMovingPiano" data-key="0" style="--accent:#84c06a">
+      <span class="nm">howl's moving piano</span>
+      <span class="meta">cozy ghibli piano <span class="arrow">→</span></span></a>
+    <a class="row" href="https://www.youtube.com/@Polychhroma" data-key="1" style="--accent:#5fcfe0">
+      <span class="nm">polychroma</span>
+      <span class="meta">microtonal · weird <span class="arrow">→</span></span></a>
+    <a class="row" href="https://www.youtube.com/@TheDevilPianist" data-key="2" style="--accent:#e2433b">
+      <span class="nm">the devil's pianist</span>
+      <span class="meta">piano for wicked souls <span class="arrow">→</span></span></a>
+    <a class="row" href="https://www.youtube.com/@jordicaalsina" data-key="3" style="--accent:#e3a857">
+      <span class="nm">jordi calsina</span>
+      <span class="meta">soft piano, quiet nights <span class="arrow">→</span></span></a>
+    <a class="row" href="https://www.youtube.com/@randomthingsididthroughmylife" data-key="4" style="--accent:#d8d8d8">
+      <span class="nm">random things i did through my life</span>
+      <span class="meta">literally that <span class="arrow">→</span></span></a>
+  </div>
+
+  <div class="sub">instagram</div>
+  <div class="list">
+    <a class="row" href="https://www.instagram.com/calsipiano" style="--accent:#6aa0e0">
+      <span class="nm">calsipiano</span>
+      <span class="meta">music theory <span class="arrow">→</span></span></a>
+    <a class="row" href="https://www.instagram.com/the.devils.pianist" style="--accent:#e2433b">
+      <span class="nm">the.devils.pianist</span>
+      <span class="meta">@the.devils.pianist <span class="arrow">→</span></span></a>
+  </div>
+
+  <div class="foot"><a href="https://github.com/jordicalsinabaldoma">github.com/jordicalsinabaldoma</a></div>
+</main>
+
+<script>
+(function(){
+  const colors=["#84c06a","#5fcfe0","#e2433b","#e3a857","#d8d8d8"];
+  const links=[...document.querySelectorAll('#yt .row')];
+  const piano=document.getElementById('piano');
+  // 8 white keys
+  for(let i=0;i<8;i++){const w=document.createElement('div');w.className='wk';w.style.left=(i*40)+'px';piano.appendChild(w);}
+  // 5 black keys mapped to the 5 channels
+  const bx=[28,68,148,188,228];
+  const blacks=[];
+  bx.forEach((x,i)=>{const b=document.createElement('div');b.className='bk';b.style.left=x+'px';
+    b.addEventListener('mouseenter',()=>light(i,true));
+    b.addEventListener('mouseleave',()=>light(i,false));
+    b.addEventListener('click',()=>{window.open(links[i].href,'_blank','noopener');});
+    piano.appendChild(b);blacks.push(b);});
+  function light(i,on){
+    blacks[i].style.background=on?colors[i]:'#000';
+    blacks[i].style.boxShadow=on?('0 0 14px -2px '+colors[i]):'none';
+    blacks[i].classList.toggle('lit',on);
+    links[i].style.color=on?colors[i]:'';
+    const a=links[i].querySelector('.arrow');if(a)a.style.color=on?colors[i]:'';
+  }
+  links.forEach((l,i)=>{l.addEventListener('mouseenter',()=>light(i,true));
+    l.addEventListener('mouseleave',()=>light(i,false));});
+})();
+</script>
